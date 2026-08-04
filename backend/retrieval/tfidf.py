@@ -1,5 +1,7 @@
 """A simple, original TF-IDF retriever used as the Phase 1 evaluation baseline."""
 
+from __future__ import annotations
+
 import json
 import math
 import re
@@ -29,25 +31,62 @@ def tokenize(text: str) -> list[str]:
     return _TOKEN_PATTERN.findall(text.lower())
 
 
+def ngrams(tokens: list[str], ngram_range: tuple[int, int]) -> list[str]:
+    """Expands unigram `tokens` into underscore-joined n-grams within `ngram_range`.
+
+    Preconditions:
+        `ngram_range` is `(min_n, max_n)` with `1 <= min_n <= max_n`.
+
+    Parameters:
+        tokens: Unigram tokens, as returned by `tokenize()`.
+        ngram_range: Inclusive range of n-gram sizes to produce.
+
+    Returns:
+        All contiguous n-grams of `tokens` for each `n` in `ngram_range`,
+        each joined with `_` (e.g. `("real", "madrid")` -> `"real_madrid"`),
+        concatenated in order of increasing `n`. `ngram_range=(1, 1)`
+        returns `tokens` unchanged. Returns `[]` if `tokens` is shorter than
+        `ngram_range`'s minimum.
+    """
+    min_n, max_n = ngram_range
+    result = []
+    for n in range(min_n, max_n + 1):
+        if n > len(tokens):
+            continue
+        result.extend("_".join(tokens[i : i + n]) for i in range(len(tokens) - n + 1))
+    return result
+
+
 class TfidfRetriever:
     """Cosine similarity over TF-IDF vectors built from team summary text."""
 
-    name = "tfidf_v1"
+    def __init__(self, ngram_range: tuple[int, int] = (1, 1), name: str | None = None) -> None:
+        """Constructs an unfitted TfidfRetriever.
 
-    def __init__(self) -> None:
-        """Constructs IfidfRetriever.
+        Parameters:
+            ngram_range: Inclusive `(min_n, max_n)` range of n-gram sizes to
+                index and query with. `(1, 1)` (default) is unigram-only.
+            name: Retriever name recorded on `SearchResult.retriever_name`
+                and used as the `MODEL_REGISTRY` key. Defaults to
+                `"tfidf_v1"` for unigram, `"tfidf_ngram_v1"` otherwise.
 
         Side effects:
             Initializes `self._documents`, `self._doc_term_weights`,
-            `self._doc_norms`, and `self._idf` to empty containers. 
+            `self._doc_norms`, and `self._idf` to empty containers.
 
         Raises:
             None.
         """
+        self.ngram_range = ngram_range
+        self.name = name or ("tfidf_v1" if ngram_range == (1, 1) else "tfidf_ngram_v1")
+        self.config = {"ngram_range": list(ngram_range)}
         self._documents: list[Document] = []
         self._doc_term_weights: list[dict[str, float]] = []
         self._doc_norms: list[float] = []
         self._idf: dict[str, float] = {}
+
+    def _tokens(self, text: str) -> list[str]:
+        return ngrams(tokenize(text), self.ngram_range)
 
     def fit(self, documents: list[Document]) -> None:
         """Builds the TF-IDF index (IDF table, per-document term weights and
@@ -70,7 +109,7 @@ class TfidfRetriever:
             read or write any file.
         """
         self._documents = documents
-        doc_term_counts = [Counter(tokenize(doc.text)) for doc in documents]
+        doc_term_counts = [Counter(self._tokens(doc.text)) for doc in documents]
 
         doc_freq: Counter[str] = Counter()
         for counts in doc_term_counts:
@@ -115,7 +154,7 @@ class TfidfRetriever:
         if not self._documents:
             return []
 
-        query_counts = Counter(tokenize(query))
+        query_counts = Counter(self._tokens(query))
         if not query_counts:
             return []
 
@@ -230,61 +269,3 @@ class TfidfRetriever:
         self._doc_term_weights = data["doc_term_weights"]
         self._doc_norms = data["doc_norms"]
         self._documents = [Document(**d) for d in data["documents"]]
-
-
-def load_documents(team_summaries_path: Path) -> list[Document]:
-    """Reads a `team_summaries.json`-shaped file and converts each team entry
-    into a `Document` whose text is the concatenation of its indexable fields.
-
-    Preconditions:
-        `team_summaries_path` must exist and contain a JSON object mapping
-        team ID strings to objects with optional `sport`, `league`,
-        `summary`, `extended` string fields (per the schema produced by the
-        class project's `text_preprocess.py` pipeline, e.g.
-        `data/team_summaries.json`). All fields besides the team ID key are
-        optional; missing ones are treated as empty strings.
-
-    Parameters:
-        team_summaries_path: Path to the team summaries JSON file.
-
-    Returns:
-        A list of `Document`, one per key in the input JSON object, in
-        that object's iteration order. Each `Document.text` is the team ID
-        followed by `sport`, `league`, `summary`, and `extended`, joined
-        with single spaces, skipping any of those four fields that are
-        empty or absent. Returns `[]` if the input JSON object is empty.
-
-    Side effects:
-        Opens and reads `team_summaries_path`; does not write anything.
-
-    Raises:
-        `FileNotFoundError` if `team_summaries_path` does not exist.
-        `json.JSONDecodeError` if its contents are not valid JSON.
-        Neither is caught here — both propagate to the caller.
-    """
-    with open(team_summaries_path) as f:
-        team_summaries = json.load(f)
-
-    documents = []
-    for team_id, info in team_summaries.items():
-        text = " ".join(
-            filter(
-                None,
-                [
-                    team_id,
-                    info.get("sport", ""),
-                    info.get("league", ""),
-                    info.get("summary", ""),
-                    info.get("extended", ""),
-                ],
-            )
-        )
-        documents.append(
-            Document(
-                team_id=team_id,
-                text=text,
-                sport=info.get("sport", ""),
-                league=info.get("league", ""),
-            )
-        )
-    return documents
