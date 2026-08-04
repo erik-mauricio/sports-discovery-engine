@@ -1,0 +1,219 @@
+{
+  "version": "v1",
+  "queries": [
+    {
+      "query_id": "Q001",
+      "query": "Arsenal F.C.",
+      "category": "exact_lookup",
+      "judgments": {"Arsenal F.C.": 3},
+      "notes": "Direct name lookup."
+    },
+    {
+      "query_id": "Q002",
+      "query": "Real Madrid CF",
+      "category": "exact_lookup",
+      "judgments": {"Real Madrid CF": 3},
+      "notes": "Direct name lookup."
+    },
+    {
+      "query_id": "Q003",
+      "query": "Boston Celtics",
+      "category": "exact_lookup",
+      "judgments": {"Boston Celtics": 3},
+      "notes": "Direct name lookup."
+    },
+    {
+      "query_id": "Q004",
+      "query": "Green Bay Packers",
+      "category": "exact_lookup",
+      "judgments": {"Green Bay Packers": 3},
+      "notes": "Direct name lookup."
+    },
+    {
+      "query_id": "Q005",
+      "query": "Barca",
+      "category": "alias_lookup",
+      "judgments": {"FC Barcelona": 3, "FC Barcelona Bàsquet": 1},
+      "notes": "Common nickname for FC Barcelona; the basketball club sharing the name is a weaker match."
+    },
+    {
+      "query_id": "Q006",
+      "query": "a soccer club known for a possession-based, technical style of play with a famous academy",
+      "category": "playing_style",
+      "judgments": {"FC Barcelona": 3, "AFC Ajax": 3, "Athletic Club": 2, "Manchester City F.C.": 2},
+      "notes": "Possession style plus academy pedigree points to Barcelona/Ajax first."
+    },
+    {
+      "query_id": "Q007",
+      "query": "a team with an extremely passionate, intense fanbase known for loud atmospheres",
+      "category": "fan_culture",
+      "judgments": {"Borussia Dortmund": 3, "Liverpool F.C.": 2, "Atlético Madrid": 2},
+      "notes": "Dortmund's Yellow Wall is the archetypal example."
+    },
+    {
+      "query_id": "Q008",
+      "query": "one of the most historic and decorated clubs in English football",
+      "category": "historical_identity",
+      "judgments": {"Liverpool F.C.": 3, "Manchester United F.C.": 3, "Arsenal F.C.": 2},
+      "notes": "Prestige/trophy history in England."
+    },
+    {
+      "query_id": "Q009",
+      "query": "a perennial championship contender that dominates its league",
+      "category": "contender_underdog",
+      "judgments": {"Manchester City F.C.": 3, "Real Madrid CF": 3, "Boston Celtics": 2},
+      "notes": "Sustained recent dominance."
+    },
+    {
+      "query_id": "Q010",
+      "query": "an underdog team that punches above its weight without big spending",
+      "category": "contender_underdog",
+      "judgments": {"Athletic Club": 3},
+      "notes": "Athletic Club's Basque-only policy makes it a defining underdog/local-identity example."
+    },
+    {
+      "query_id": "Q011",
+      "query": "a soccer team based in north London",
+      "category": "geographic",
+      "judgments": {"Arsenal F.C.": 3},
+      "notes": "Geographic filter narrows to a specific club."
+    },
+    {
+      "query_id": "Q012",
+      "query": "a historic German soccer club with an intense fanbase, but not one of the biggest spenders",
+      "category": "multi_constraint",
+      "judgments": {"Borussia Dortmund": 3, "FC Bayern Munich": 1},
+      "notes": "History + fan intensity + explicit not-a-big-spender narrows away Bayern."
+    },
+    {
+      "query_id": "Q013",
+      "query": "a Premier League club with strong history and youth development, but not one of the traditional 'big six'",
+      "category": "multi_constraint",
+      "judgments": {"Athletic Club": 1},
+      "notes": "Weak/edge-case match since data skews toward big European leagues; tests graceful degradation.",
+      "split": "held_out"
+    },
+    {
+      "query_id": "Q014",
+      "query": "find me a team similar to Barcelona but not one of the biggest, wealthiest clubs",
+      "category": "negative_constraint",
+      "judgments": {"Athletic Club": 3, "AFC Ajax": 2},
+      "notes": "Excludes big-market wealth while keeping style/identity similarity."
+    },
+    {
+      "query_id": "Q015",
+      "query": "a historic basketball team, but not the Lakers or Celtics",
+      "category": "negative_constraint",
+      "judgments": {"Golden State Warriors": 2},
+      "notes": "Explicit exclusion of the two most obvious historic franchises."
+    },
+    {
+      "query_id": "Q016",
+      "query": "give me a club like Arsenal but with more recent trophy success",
+      "category": "negative_constraint",
+      "judgments": {"Manchester City F.C.": 3, "Liverpool F.C.": 2},
+      "notes": "Similar English top-flight identity with stronger recent silverware."
+    },
+    {
+      "query_id": "Q017",
+      "query": "a soccer team in Manchester, not Manchester United",
+      "category": "negative_constraint",
+      "judgments": {"Manchester City F.C.": 3},
+      "notes": "Geographic match with explicit exclusion."
+    },
+    {
+      "query_id": "Q018",
+      "query": "a team similar to Athletic Club",
+      "category": "similar_team",
+      "judgments": {"AFC Ajax": 2, "FC Barcelona": 1},
+      "notes": "Academy-driven local identity as the shared thread."
+    },
+    {
+      "query_id": "Q019",
+      "query": "teams similar to Borussia Dortmund",
+      "category": "similar_team",
+      "judgments": {"Liverpool F.C.": 3, "Atlético Madrid": 2},
+      "notes": "Shared intense atmosphere and underdog-vs-superclub dynamic."
+    },
+    {
+      "query_id": "Q020",
+      "query": "similar to the Boston Celtics",
+      "category": "similar_team",
+      "judgments": {"Los Angeles Lakers": 3},
+      "notes": "Historic rival with comparable prestige/championship pedigree."
+    },
+    {
+      "query_id": "Q021",
+      "query": "I like Barcelona's history and possession style, but I want more recent success",
+      "category": "comparison",
+      "judgments": {"Manchester City F.C.": 3, "Real Madrid CF": 2},
+      "notes": "Preserve style/history axis, increase recent-success axis."
+    },
+    {
+      "query_id": "Q022",
+      "query": "like Arsenal but with a more intense, passionate fanbase",
+      "category": "comparison",
+      "judgments": {"Liverpool F.C.": 3, "Borussia Dortmund": 2},
+      "notes": "Preserve English/European club identity, increase fan-culture axis."
+    },
+    {
+      "query_id": "Q023",
+      "query": "similar to Real Madrid but with a smaller global fanbase",
+      "category": "comparison",
+      "judgments": {"Atlético Madrid": 3},
+      "notes": "Same city, decrease global-popularity axis."
+    },
+    {
+      "query_id": "Q024",
+      "query": "which NFL team feels most like Borussia Dortmund?",
+      "category": "cross_sport",
+      "judgments": {"Green Bay Packers": 2, "Detroit Lions": 1},
+      "notes": "Packers' community ownership and passionate small-market fanbase echoes Dortmund's identity.",
+      "split": "held_out"
+    },
+    {
+      "query_id": "Q025",
+      "query": "an NBA team that captures the same underdog spirit as Athletic Club",
+      "category": "cross_sport",
+      "judgments": {"Boston Celtics": 1},
+      "notes": "Weak cross-sport analogy; tests subjective judgment tolerance.",
+      "split": "held_out"
+    },
+    {
+      "query_id": "Q026",
+      "query": "a hockey team with the intensity of Liverpool's fanbase",
+      "category": "cross_sport",
+      "judgments": {"Montreal Canadiens": 2, "Edmonton Oilers": 1},
+      "notes": "Original Six/passionate-market hockey franchise as the closest analog."
+    },
+    {
+      "query_id": "Q027",
+      "query": "I want a historic baseball team with strong local identity",
+      "category": "cross_sport",
+      "judgments": {"Boston Red Sox": 2},
+      "notes": "Cross-sport discovery anchored on history + local identity, not a specific reference team."
+    },
+    {
+      "query_id": "Q028",
+      "query": "something good",
+      "category": "ambiguous",
+      "judgments": {"Real Madrid CF": 1, "Manchester City F.C.": 1, "FC Barcelona": 1},
+      "notes": "No constraints; tests popular-but-diverse fallback behavior.",
+      "split": "held_out"
+    },
+    {
+      "query_id": "Q029",
+      "query": "a big team",
+      "category": "ambiguous",
+      "judgments": {"Real Madrid CF": 2, "FC Barcelona": 2, "Manchester United F.C.": 1},
+      "notes": "Vague popularity signal without sport/league specified."
+    },
+    {
+      "query_id": "Q030",
+      "query": "Arsenl",
+      "category": "misspelling",
+      "judgments": {"Arsenal F.C.": 3},
+      "notes": "Dropped vowel; tests fuzzy/typo tolerance."
+    }
+  ]
+}

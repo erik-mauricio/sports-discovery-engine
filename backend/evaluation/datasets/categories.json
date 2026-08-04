@@ -1,0 +1,19 @@
+{
+  "categories": [
+    {"slug": "exact_lookup", "name": "Exact team lookup", "description": "Query names a specific team directly."},
+    {"slug": "alias_lookup", "name": "Alias lookup", "description": "Query uses a common alias or nickname for a team."},
+    {"slug": "misspelling", "name": "Misspelling", "description": "Query contains a misspelled team name."},
+    {"slug": "basic_discovery", "name": "Basic discovery", "description": "Open-ended query with no reference team, seeking suggestions."},
+    {"slug": "fan_culture", "name": "Fan-culture preference", "description": "Query expresses a preference about fan intensity or supporter culture."},
+    {"slug": "playing_style", "name": "Playing-style preference", "description": "Query expresses a preference about style of play."},
+    {"slug": "historical_identity", "name": "Historical identity", "description": "Query expresses a preference about history, tradition, or legacy."},
+    {"slug": "contender_underdog", "name": "Contender versus underdog", "description": "Query expresses a preference for successful teams versus underdogs."},
+    {"slug": "geographic", "name": "Geographic preference", "description": "Query expresses a preference about location or region."},
+    {"slug": "multi_constraint", "name": "Multi-constraint query", "description": "Query combines multiple filters or preferences."},
+    {"slug": "negative_constraint", "name": "Negative constraint", "description": "Query explicitly excludes teams or attributes."},
+    {"slug": "similar_team", "name": "Similar-team query", "description": "Query asks for teams similar to a reference team."},
+    {"slug": "comparison", "name": "Comparison query", "description": "Query compares a reference team along one or more attributes (\"like X but more Y\")."},
+    {"slug": "cross_sport", "name": "Cross-sport query", "description": "Query asks for a similar team in a different sport."},
+    {"slug": "ambiguous", "name": "Ambiguous query", "description": "Query is vague or underspecified, testing fallback behavior."}
+  ]
+}
